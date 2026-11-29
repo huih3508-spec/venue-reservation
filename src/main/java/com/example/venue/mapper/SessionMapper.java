@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Param; //给方法参数起名字，SQL里�
 import org.apache.ibatis.annotations.Update; //标记方法对应的是一条 UPDATE 修改语句
 
 @Mapper
-public interface SessionMapper extends BaseMapper<Session> {
+public interface SessionMapper extends BaseMapper<Session> {                                             //remain_quota > 0 条件，是"防超卖的关键"
     @Update("UPDATE `session` SET remain_quota = remain_quota - 1 WHERE id = #{sessionId} AND status = 1 AND remain_quato > 0") //扣减名额
     int deductQuota(@Param("sessionId") Long sessionId);
 

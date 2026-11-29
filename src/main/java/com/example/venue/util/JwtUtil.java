@@ -19,7 +19,7 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generate(Long userId, String username){  //生成JWT token
+    public String generate(Long userId, String username){  // 生成JWT token
         Date now = new Date();  //now：当前时间（签发时间）
         Date expDate = new Date(now.getTime() + expire * 1000);  //expDate：到期时间
         return Jwts.builder()               //开始构建jwt
@@ -31,12 +31,12 @@ public class JwtUtil {
                 .compact();  //拼接成最终的token字符串返回
     }
 
-    public Long getUserId(String token){  //从 token 拿到 userId
+    public Long getUserId(String token){  // 从 token 拿到 userId
         Claims claims = Jwts.parserBuilder().setSigningKey(getkey()).build().parseClaimsJws(token).getBody();
         return claims.get("userId",Long.class);
     }  //构造解析器 → 设置校验密钥 → 解析并校验 token → 取出载荷 → 取出 userId 返回。
 
-    public boolean valid(String token){  //校验 token 是否有效
+    public boolean valid(String token){  // 校验 token 是否有效
         try{
             Jwts.parserBuilder().setSigningKey(getkey()).build().parseClaimsJws(token); //构造解析器 → 设置校验密钥 → 解析并校验 token
             return true;
