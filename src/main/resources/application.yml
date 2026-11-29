@@ -6,7 +6,7 @@ server:
 spring:
   datasource:  #MySQL 数据源
     driver-class-name: com.mysql.cj.jdbc.Driver  #数据库驱动类
-    url: jdbc:mysql://127.0.0.1:3306/venue_reservation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false  #数据库连接地址
+    url: jdbc:mysql://127.0.0.1:3306/venue_booking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false  #数据库连接地址
     username: root
     password: 123456
 

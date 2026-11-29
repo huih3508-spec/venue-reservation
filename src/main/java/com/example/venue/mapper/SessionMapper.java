@@ -7,10 +7,10 @@ import org.apache.ibatis.annotations.Update; //标记方法对应的是一条 UP
 
 @Mapper
 public interface SessionMapper extends BaseMapper<Session> {                                             //remain_quota > 0 条件，是"防超卖的关键"
-    @Update("UPDATE `session` SET remain_quota = remain_quota - 1 WHERE id = #{sessionId} AND status = 1 AND remain_quato > 0") //扣减名额
+    @Update("UPDATE `session` SET remain_quota = remain_quota - 1 WHERE id = #{sessionId} AND status = 1 AND remain_quota > 0") //扣减名额
     int deductQuota(@Param("sessionId") Long sessionId);
 
-    @Update("UPDATE `session` SET remain_quato = remain_quato + 1 WHERE id #{sessionId}" ) //恢复名额
+    @Update("UPDATE `session` SET remain_quota = remain_quota + 1 WHERE id #{sessionId}" ) //恢复名额
     int backQuota(@Param("sessionId") Long sessionId);
 
 }

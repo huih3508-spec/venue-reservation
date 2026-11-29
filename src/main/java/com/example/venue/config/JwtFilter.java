@@ -6,9 +6,12 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
+import java.util.Collections;
 
 @Component  //标记这是一个"Spring"组件，启动时扫描注册; 过滤器要被"Spring"管理，才能注入"JwtUtil"、被加入过滤链
 public class JwtFilter extends OncePerRequestFilter {  //OncePerRequestFilter: Spring 提供的过滤器基类
@@ -22,11 +25,19 @@ public class JwtFilter extends OncePerRequestFilter {  //OncePerRequestFilter: S
         if(token != null && jwtUtil.valid(token)) {
             Long uid = jwtUtil.getUserId(token);
             userIdThreadLocal.set(uid); //存进ThreadLocal //注意：当前过滤器只是"存身份"，并没有直接拦截返回401；是否拦截、哪些接口必须登录，由"Controlle" 里判断"uid==null"决定
+
+            // 新增这一段：给 Spring Security 装上认证信息
+            UsernamePasswordAuthenticationToken auth =
+                    new UsernamePasswordAuthenticationToken(uid, null, Collections.emptyList());
+            SecurityContextHolder.getContext().setAuthentication(auth);
         }
         try{
             filterChain.doFilter(request,response);//放行请求  -把"请求和响应"传给过滤器链的下一环，最终到达Controller; -这一行不能漏：漏了请求会中断，接口 404/无响应; -"Controller处理完业务后，代码才继续往下走"
         }finally {  //用finally 无论成功还是异常，必定清理
             userIdThreadLocal.remove(); //清理动作执行时机: 写在"filterChain.doFilter(...)"之后：Controller 已经处理完毕，再清理。即使业务抛异常，这个清理动作一般也应保证执行（更严谨可放 finally）。
+
+            // 顺带清空上下文，规范一点
+            SecurityContextHolder.clearContext();
         }
         }
 }
