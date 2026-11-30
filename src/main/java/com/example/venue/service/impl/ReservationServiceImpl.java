@@ -80,16 +80,26 @@ public class ReservationServiceImpl extends ServiceImpl<ReservationMapper, Reser
     public void releaseExpireReservation(){
         //取当前时间
         LocalDateTime now = LocalDateTime.now();
+        System.out.println("===== 定时任务：开始扫描超时预约 =====");
         //查待待核销且已过期的订单
         LambdaQueryWrapper<Reservation> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Reservation::getStatus, 0).le(Reservation::getExpireTime, now); //status = 0：还是待核销; expire_time <= now：过期时间已到（"le"=less than or equal，小于等于）
         List<Reservation> list = list(wrapper);
+
+        if(list.isEmpty()){
+            System.out.println("本次没有超时预约");
+            System.out.println("===== 本次扫描结束 =====");
+            return;
+        }
+
         //遍历逐个处理（for 循环）
         for(Reservation r: list){  //增强 for循环，遍历每条超时订单
             sessionMapper.backQuota(r.getSessionId()); //把这场次的名额加回去
             r.setStatus(2); //订单状态改为"超时释放"
             updateById(r); //更新订单
+            System.out.println("超时预约id："+r.getId()+" 已释放名额");
         }
+        System.out.println("===== 本次扫描结束 =====");
     }
 }
 //这是预约模块最复杂的实现类，

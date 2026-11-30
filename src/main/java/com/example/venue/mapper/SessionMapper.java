@@ -10,7 +10,7 @@ public interface SessionMapper extends BaseMapper<Session> {                    
     @Update("UPDATE `session` SET remain_quota = remain_quota - 1 WHERE id = #{sessionId} AND status = 1 AND remain_quota > 0") //扣减名额
     int deductQuota(@Param("sessionId") Long sessionId);
 
-    @Update("UPDATE `session` SET remain_quota = remain_quota + 1 WHERE id #{sessionId}" ) //恢复名额
+    @Update("UPDATE `session` SET remain_quota = remain_quota + 1 WHERE id = #{sessionId}" ) //恢复名额
     int backQuota(@Param("sessionId") Long sessionId);
 
 }
