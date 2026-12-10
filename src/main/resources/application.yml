@@ -30,7 +30,17 @@ jwt:
   secret: abcdefghijklmnopqrstuvwxyz1234567890abcdefghijklmnopqrstuvwxyz #secret：签名密钥, 要求:长度要足够; 保密,不写进公开仓库、不随接口返回; 前后端不参与密钥共享，密钥只留在服务端
   expire: 7200  #expire：有效期, 作用：token存活时长，单位秒。'7200'秒 = 2小时，过期后token失效，需要重新登录。
 
-
+#springdoc + knife4j：接口文档
+springdoc:
+  api-docs:
+    enabled: true                 # 开启 /v3/api-docs（OpenAPI JSON）
+  swagger-ui:
+    path: /swagger-ui.html        # 原生 Swagger UI 地址（备用）
+  packages-to-scan: com.example.venue.controller   # 只扫 controller 包，启动更快
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
 
 
 

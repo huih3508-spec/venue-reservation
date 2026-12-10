@@ -20,7 +20,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Service
+@Slf4j
 public class ReservationServiceImpl extends ServiceImpl<ReservationMapper, Reservation> implements ReservationService {
     @Autowired
     private SessionMapper sessionMapper;  //调 `deductQuota` 扣名额、`backQuota` 还名额
@@ -153,7 +156,7 @@ public class ReservationServiceImpl extends ServiceImpl<ReservationMapper, Reser
             }
             sessionMapper.backQuota(r.getSessionId());
             verifyCodeMapper.invalidateByReservation(r.getId());
-            System.out.println("超时预约 id=" + r.getId() + " 已释放名额");
+            log.info("超时预约 id={} 已释放名额", r.getId());
         }
     }
 

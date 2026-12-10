@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/reserve")
 public class ReservationController {
@@ -19,7 +21,7 @@ public class ReservationController {
 
     //提交预约，返回核销码
     @PostMapping("/create")
-    public Result<String> reserve(@RequestBody ReserveDTO dto){
+    public Result<String> reserve(@Valid @RequestBody ReserveDTO dto){
         Long uid = JwtFilter.userIdThreadLocal.get(); //这里调用的是类的静态字段，所以写法是 "JwtFilter.userIdThreadLocal"，不需要注入"JwtFilter"对象
         String code = reservationService.reserve(uid, dto); //注意：这里 uid 是后端从 ThreadLocal 取的，不是 dto 里的，符合 "身份后端取" 的原则
         return Result.success(code);
@@ -34,7 +36,7 @@ public class ReservationController {
 
     //核销：失败会抛异常，由全局异常处理器变成 {code:400,msg:"..."}
     @PostMapping("/verify")
-    public Result<String> verify(@RequestBody VerifyDTO dto){
+    public Result<String> verify(@Valid @RequestBody VerifyDTO dto){
         Long uid = JwtFilter.userIdThreadLocal.get();
         reservationService.verifyCode(dto.getCode(), uid);
         return Result.success("核销成功");

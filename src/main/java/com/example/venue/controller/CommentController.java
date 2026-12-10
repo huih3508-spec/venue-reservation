@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/comment")
 public class CommentController {
@@ -16,7 +18,7 @@ public class CommentController {
     private CommentService commentService;
 
     @PostMapping("/add")
-    public Result<String> addComment(@RequestBody CommentDTO dto){
+    public Result<String> addComment(@Valid @RequestBody CommentDTO dto){
        Long uid = JwtFilter.userIdThreadLocal.get();
        if(uid == null) return Result.fail(401, "未登录");
        commentService.addComment(uid, dto);

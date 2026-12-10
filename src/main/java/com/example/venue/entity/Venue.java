@@ -15,4 +15,5 @@ public class Venue {
     private String intro;
     private Integer status;
     private LocalDateTime createTime;
+    private String category;
 }

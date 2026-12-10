@@ -10,6 +10,8 @@ import com.example.venue.vo.UserVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -17,13 +19,13 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/register")
-    public Result<String> register(@RequestBody RegisterDTO dto){
+    public Result<String> register(@Valid @RequestBody RegisterDTO dto){
         userService.register(dto);
         return Result.success("注册成功");
     }
 
     @PostMapping("/login")
-    public Result<LoginVO> login(@RequestBody LoginDTO dto){
+    public Result<LoginVO> login(@Valid @RequestBody LoginDTO dto){
         return Result.success(userService.login(dto));
     }
 

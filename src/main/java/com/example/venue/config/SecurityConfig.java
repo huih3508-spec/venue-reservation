@@ -42,8 +42,17 @@ public class SecurityConfig {
                                 "/user/register",
                                 "/user/login",
                                 "/venue/list",
+                                "/venue/page",          // 新增：分页搜索
+                                "/venue/detail/*",      // 新增：场馆详情
                                 "/session/list/**",
-                                "/comment/list/**"
+                                "/comment/list/**",
+                                // ↓ 接口文档（不对游客放行就会 401，访问 doc.html 是空白/401）
+                                "/doc.html",
+                                "/webjars/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-resources/**",
+                                "/favicon.ico"
                         ).permitAll()
                         // 其余接口需要认证（交给JWT过滤器校验）
                         .anyRequest().authenticated()
