@@ -5,4 +5,5 @@ import lombok.Data;
 public class CommentDTO {
     private Long venueId;
     private String content;
+    private Integer rating; // 新增评分
 }

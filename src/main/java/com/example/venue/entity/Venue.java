@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 public class Venue {
     @TableId(type = IdType.AUTO)
     private Long id;
+    private String name;
     private String address;
     private String intro;
     private Integer status;

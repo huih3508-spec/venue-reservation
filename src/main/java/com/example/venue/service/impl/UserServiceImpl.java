@@ -12,6 +12,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import com.example.venue.vo.LoginVO;
+import com.example.venue.vo.UserVO;
+
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {  //继承MP基类，白拿数据库通用方法
     @Autowired  //Spring 的依赖注入：容器里如果已经有这个类型的对象，就自动赋给这个字段，不用自己 `new`
@@ -37,13 +40,31 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
-    public String login(LoginDTO dto){
+    public LoginVO login(LoginDTO dto){
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(User::getUsername, dto.getUsername());
         User user = getOne(wrapper);
         if(user == null || !encoder.matches(dto.getPassword(), user.getPassword())){
             throw new RuntimeException("账号密码错误");
         }
-        return jwtUtil.generate(user.getId(), user.getUsername());
+        LoginVO vo = new LoginVO();
+        vo.setToken(jwtUtil.generate(user.getId(), user.getUsername()));
+        vo.setUsername(user.getUsername());
+        vo.setRole(user.getRole());
+        return vo;
+    }
+
+    @Override
+    public UserVO getMe(Long userId){
+        User user = getById(userId);
+        if(user == null){
+            throw new RuntimeException("用户不存在");
+        }
+        UserVO vo = new UserVO();
+        vo.setId(user.getId());
+        vo.setUsername(user.getUsername());
+        vo.setPhone(user.getPhone());
+        vo.setRole(user.getRole());
+        return vo;
     }
 }

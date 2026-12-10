@@ -13,5 +13,6 @@ public class User {
     private String username;
     private String password;
     private String phone;
+    private Integer role;  // ← 新增：0 用户 / 1 商家 / 2 管理员
     private LocalDateTime createTime;
 }

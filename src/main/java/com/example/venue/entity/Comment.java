@@ -14,4 +14,5 @@ public class Comment {
     private  Long venueId;
     private String content;
     private LocalDateTime createTime;
+    private Integer rating; // 新增评分
 }
