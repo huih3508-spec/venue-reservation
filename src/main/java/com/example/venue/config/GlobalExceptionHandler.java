@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+import com.example.venue.common.BizException;
+
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -39,6 +41,13 @@ public class GlobalExceptionHandler {
     public Result<?> handleDataIntegrity(DataIntegrityViolationException e) {
         log.warn("数据库约束冲突：{}", e.getMostSpecificCause().getMessage());
         return Result.fail(409, "数据冲突：该记录已存在或被占用");
+    }
+
+    /** 带状态码的业务异常：越权 403、冲突 409 等 */
+    @ExceptionHandler(BizException.class)
+    public Result<?> handleBiz(BizException e) {
+        log.warn("业务异常({})：{}", e.getCode(), e.getMessage());
+        return Result.fail(e.getCode(), e.getMessage());
     }
 
     /** ⑤ 业务错误：Service 里 throw new RuntimeException("...") 走这里 */

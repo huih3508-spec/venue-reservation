@@ -16,4 +16,5 @@ public class Venue {
     private Integer status;
     private LocalDateTime createTime;
     private String category;
+    private Long merchantId;   // 归属商家 user.id，NULL 表示平台直营
 }

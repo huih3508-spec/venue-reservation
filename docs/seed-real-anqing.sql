@@ -176,3 +176,7 @@ UPDATE venue SET category = CASE
                                 WHEN name LIKE '%武术%' OR name LIKE '%防身%'             THEN '武术'
                                 ELSE '综合场馆'
     END;
+
+
+UPDATE venue SET merchant_id = (SELECT id FROM user WHERE username = 'shangjia')
+WHERE name IN ('菱湖全民健身中心·羽毛球馆', '迎江区全民健身游泳馆', '宜秀体育中心·篮球馆');
