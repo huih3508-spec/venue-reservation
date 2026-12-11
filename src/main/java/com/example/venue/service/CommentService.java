@@ -2,11 +2,13 @@ package com.example.venue.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.venue.dto.CommentDTO;
 import com.example.venue.entity.Comment;
+import com.example.venue.vo.CommentVO;
+
 import java.util.List;
 
 public interface CommentService extends IService<Comment> {
     void addComment(Long userId, CommentDTO dto); //发表评价
-    List<Comment> getByVenueId(Long venueId); //按场馆查评价列表
+    List<CommentVO> getByVenueId(Long venueId); //按场馆查评价列表
 }
 //这是"评价模块的业务接口"：定义两个动作 "发表评价、按场馆查评价列表"
 //具体逻辑写在"CommentServiceImpl"里。

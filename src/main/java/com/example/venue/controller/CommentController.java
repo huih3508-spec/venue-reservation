@@ -5,6 +5,7 @@ import com.example.venue.config.JwtFilter;
 import com.example.venue.dto.CommentDTO;
 import com.example.venue.entity.Comment;
 import com.example.venue.service.CommentService;
+import com.example.venue.vo.CommentVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -26,7 +27,7 @@ public class CommentController {
     }
 
     @GetMapping("/list/{venueId}")
-    public Result<List<Comment>> getComment(@PathVariable Long venueId){
+    public Result<List<CommentVO>> getComment(@PathVariable Long venueId){
         return Result.success(commentService.getByVenueId(venueId));
     }
 }
