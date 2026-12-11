@@ -19,7 +19,7 @@ import com.example.venue.util.AuthUtil;
 import com.example.venue.vo.StatsVO;
 import com.example.venue.vo.VerifyRecordVO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Service;git
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
