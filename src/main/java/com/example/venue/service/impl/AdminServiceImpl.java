@@ -26,6 +26,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.example.venue.vo.UserVO;
+
 @Service
 public class AdminServiceImpl implements AdminService {
 
@@ -191,6 +193,33 @@ public class AdminServiceImpl implements AdminService {
         vo.setHotVenues(reservationMapper.topVenues(start,
                 op.getRole() == 2 ? null : op.getId()));
         return vo;
+    }
+
+    @Override
+    public List<Session> listSessions(Long venueId) {
+        User op = authUtil.requireMerchant();
+        authUtil.checkVenueOwner(venueMapper.selectById(venueId), op);   // 越权拦截
+        return sessionMapper.selectList(new LambdaQueryWrapper<Session>()
+                .eq(Session::getVenueId, venueId)
+                .orderByDesc(Session::getStartTime));
+    }
+
+    @Override
+    public List<UserVO> listMerchants() {
+        authUtil.requireAdmin();                                        // 只有管理员能看账号列表
+        return userMapper.selectList(new LambdaQueryWrapper<User>()
+                        .ge(User::getRole, 1)                            // role >= 1：商家 + 管理员
+                        .orderByAsc(User::getId))
+                .stream()
+                .map(u -> {
+                    UserVO vo = new UserVO();
+                    vo.setId(u.getId());
+                    vo.setUsername(u.getUsername());
+                    vo.setPhone(u.getPhone());
+                    vo.setRole(u.getRole());
+                    return vo;
+                })
+                .toList();
     }
 
     @Override

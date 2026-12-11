@@ -4,9 +4,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.venue.common.Result;
 import com.example.venue.dto.SessionFormDTO;
 import com.example.venue.dto.VenueFormDTO;
+import com.example.venue.entity.Session;
 import com.example.venue.entity.Venue;
 import com.example.venue.service.AdminService;
 import com.example.venue.vo.StatsVO;
+import com.example.venue.vo.UserVO;
 import com.example.venue.vo.VerifyRecordVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -69,5 +71,17 @@ public class AdminController {
             @RequestParam(defaultValue = "10") long size,
             @RequestParam(required = false) Long venueId) {
         return Result.success(adminService.pageVerifyRecords(page, size, venueId));
+    }
+
+    @Operation(summary = "某场馆全部场次（含已停售，管理端用）")
+    @GetMapping("/sessions")
+    public Result<List<Session>> sessions(@RequestParam Long venueId) {
+        return Result.success(adminService.listSessions(venueId));
+    }
+
+    @Operation(summary = "商家/管理员账号列表（管理员指派场馆归属用）")
+    @GetMapping("/users/merchants")
+    public Result<List<UserVO>> merchants() {
+        return Result.success(adminService.listMerchants());
     }
 }
